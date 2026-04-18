@@ -1,0 +1,44 @@
+<h1 style="margin-bottom: 2rem;">Manage Fines</h1>
+
+<%= link_to "New Fine", new_admin_fine_path, class: "btn btn-primary mb-3" %>
+
+<% if @fines.any? %>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Reason</th>
+        <th>Place</th>
+        <th>Amount</th>
+        <th>Penalty</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Vehicle</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @fines.each do |fine| %>
+        <tr>
+          <td><%= fine.reason %></td>
+          <td><%= fine.place %></td>
+          <td>$<%= fine.amount %></td>
+          <td>$<%= fine.penalty_amount %></td>
+          <td>$<%= fine.total_amount %></td>
+          <td>
+            <span class="badge <%= fine.paid? ? 'bg-success' : 'bg-danger' %>">
+              <%= fine.payment_status.capitalize %>
+            </span>
+          </td>
+          <td><%= fine.vehicle.plate_number %></td>
+          <td>
+            <%= link_to "View", admin_fine_path(fine), class: "btn btn-sm btn-info" %>
+            <%= link_to "Edit", edit_admin_fine_path(fine), class: "btn btn-sm btn-warning" %>
+            <%= link_to "Delete", admin_fine_path(fine), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn btn-sm btn-danger" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p class="text-muted">No fines yet.</p>
+<% end %>

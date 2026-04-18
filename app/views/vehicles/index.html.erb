@@ -1,0 +1,24 @@
+<h1 style="margin-bottom: 2rem;">My Vehicles</h1>
+
+<% if @vehicles.any? %>
+  <div class="row mt-4">
+    <% @vehicles.each do |vehicle| %>
+      <div class="col-md-6 mb-3">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">Plate: <%= vehicle.plate_number %></h5>
+            <p class="card-text">
+              <strong>Type:</strong> <%= vehicle.vehicle_type %><br>
+              <strong>Make:</strong> <%= vehicle.make %><br>
+              <strong>Year:</strong> <%= vehicle.year %>
+            </p>
+            <%= link_to "View Details", vehicle_path(vehicle), class: "btn btn-primary" %>
+            <%= link_to "View Fines", vehicle_fines_path(vehicle), class: "btn btn-info" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <p class="text-muted">You don't have any vehicles registered.</p>
+<% end %>

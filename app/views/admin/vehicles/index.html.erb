@@ -1,0 +1,36 @@
+<h1 style="margin-bottom: 2rem;">Manage Vehicles</h1> 
+
+<%= link_to "New Vehicle", new_admin_vehicle_path, class: "btn btn-primary mb-3" %>
+
+<% if @vehicles.any? %>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Plate Number</th>
+        <th>Type</th>
+        <th>Make</th>
+        <th>Year</th>
+        <th>Owner</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @vehicles.each do |vehicle| %>
+        <tr>
+          <td><%= vehicle.plate_number %></td>
+          <td><%= vehicle.vehicle_type %></td>
+          <td><%= vehicle.make %></td>
+          <td><%= vehicle.year %></td>
+          <td><%= vehicle.user.full_name %></td>
+          <td>
+            <%= link_to "View", admin_vehicle_path(vehicle), class: "btn btn-sm btn-info" %>
+            <%= link_to "Edit", edit_admin_vehicle_path(vehicle), class: "btn btn-sm btn-warning" %>
+            <%= link_to "Delete", admin_vehicle_path(vehicle), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn btn-sm btn-danger" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p class="text-muted">No vehicles yet.</p>
+<% end %>

@@ -1,0 +1,15 @@
+<div class="card">
+  <div class="card-header">
+    <h2>Vehicle Details</h2>
+  </div>
+  <div class="card-body">
+    <p><strong>Plate Number:</strong> <%= @vehicle.plate_number %></p>
+    <p><strong>Type:</strong> <%= @vehicle.vehicle_type %></p>
+    <p><strong>Make:</strong> <%= @vehicle.make %></p>
+    <p><strong>Year:</strong> <%= @vehicle.year %></p>
+  </div>
+  <div class="card-footer">
+    <%= link_to "View Fines", vehicle_fines_path(@vehicle), class: "btn btn-primary" %>
+    <%= link_to "Back to Vehicles", vehicles_path, class: "btn btn-secondary" %>
+  </div>
+</div>

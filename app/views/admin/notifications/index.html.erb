@@ -1,0 +1,41 @@
+<h1 style="margin-bottom: 2rem;">Manage Notifications</h1>
+
+<%= link_to "New Notification", new_admin_notification_path, class: "btn btn-primary mb-3" %>
+
+<% if @notifications.any? %>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Subject</th>
+        <th>Published</th>
+        <th>Created</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @notifications.each do |notification| %>
+        <tr>
+          <td><%= notification.subject %></td>
+          <td>
+            <% if notification.published? %>
+              <span class="badge bg-success">Published</span>
+            <% else %>
+              <span class="badge bg-warning">Draft</span>
+            <% end %>
+          </td>
+          <td><%= notification.created_at.strftime("%B %d, %Y") %></td>
+          <td>
+            <%= link_to "View", admin_notification_path(notification), class: "btn btn-sm btn-info" %>
+            <%= link_to "Edit", edit_admin_notification_path(notification), class: "btn btn-sm btn-warning" %>
+            <% unless notification.published? %>
+              <%= link_to "Publish", publish_admin_notification_path(notification), data: { turbo_method: :patch }, class: "btn btn-sm btn-success" %>
+            <% end %>
+            <%= link_to "Delete", admin_notification_path(notification), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn btn-sm btn-danger" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p class="text-muted">No notifications yet.</p>
+<% end %>

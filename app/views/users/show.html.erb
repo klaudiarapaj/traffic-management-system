@@ -1,0 +1,53 @@
+<div class="profile-page">
+  <%# Cover / banner (Twitter/Instagram style) %>
+  <div class="profile-cover" role="presentation"></div>
+
+  <div class="profile-main">
+    <%# Avatar + name + handle + role + edit %>
+    <div class="profile-header-card">
+      <div class="profile-avatar" aria-hidden="true">
+        <%= @user.initials %>
+      </div>
+      <h1 class="profile-display-name"><%= @user.full_name %></h1>
+      <p class="profile-handle"><%= @user.email %></p>
+      <span class="profile-role-badge profile-role-<%= @user.role %>">
+        <%= @user.role == 'administrator' ? 'Administrator' : 'Individual' %>
+      </span>
+      <%= link_to "Edit profile", edit_profile_path, class: "btn btn-outline-primary btn-profile-edit" %>
+    </div>
+
+    <%# Details in a grid (not a plain list) %>
+    <div class="profile-details-card">
+      <h2 class="profile-details-title">Details</h2>
+      <div class="profile-details-grid">
+        <% if @user.phone.present? %>
+          <div class="profile-detail-item">
+            <span class="profile-detail-label">Phone</span>
+            <span class="profile-detail-value"><%= @user.phone %></span>
+          </div>
+        <% end %>
+        <% if @user.date_of_birth.present? %>
+          <div class="profile-detail-item">
+            <span class="profile-detail-label">Date of birth</span>
+            <span class="profile-detail-value"><%= @user.date_of_birth.strftime("%B %d, %Y") %></span>
+          </div>
+        <% end %>
+        <% if @user.national_id.present? %>
+          <div class="profile-detail-item">
+            <span class="profile-detail-label">National ID</span>
+            <span class="profile-detail-value"><%= @user.national_id %></span>
+          </div>
+        <% end %>
+        <div class="profile-detail-item">
+          <span class="profile-detail-label">Member since</span>
+          <span class="profile-detail-value"><%= @user.created_at.strftime("%B %Y") %></span>
+        </div>
+        <% if @user.role == 'individual' && @user.vehicles.any? %>
+          <div class="profile-detail-item profile-detail-action">
+            <%= link_to "My vehicles (#{@user.vehicles.count})", vehicles_path, class: "profile-link" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

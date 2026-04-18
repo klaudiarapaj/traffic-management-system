@@ -1,0 +1,16 @@
+<h1 class="page-title">Dashboard</h1>
+<p class="lead text-muted mb-4">Latest notifications from the past 7 days.</p>
+
+<% if @notifications.any? %>
+  <div class="list-group">
+    <% @notifications.each do |notification| %>
+      <div class="list-group-item">
+        <h5><%= link_to notification.subject, notification_path(notification), class: "list-group-link" %></h5>
+        <p class="mb-1"><%= truncate(notification.body, length: 150) %></p>
+        <small class="text-muted">Posted: <%= notification.created_at.strftime("%B %d, %Y") %></small>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <p class="text-muted">No recent notifications.</p>
+<% end %>

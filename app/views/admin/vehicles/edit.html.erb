@@ -1,0 +1,48 @@
+<h1>Edit Vehicle</h1>
+
+<div class="card mt-4">
+  <div class="card-body">
+    <%= form_with model: [:admin, @vehicle], local: true do |f| %>
+      <% if @vehicle.errors.any? %>
+        <div class="alert alert-danger">
+          <ul class="mb-0">
+            <% @vehicle.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+      
+      <div class="mb-3">
+        <%= f.label :plate_number, class: "form-label" %>
+        <%= f.text_field :plate_number, class: "form-control", required: true %>
+      </div>
+      
+      <div class="mb-3">
+        <%= f.label :vehicle_type, class: "form-label" %>
+        <%= f.text_field :vehicle_type, class: "form-control" %>
+      </div>
+      
+      <div class="mb-3">
+        <%= f.label :make, class: "form-label" %>
+        <%= f.text_field :make, class: "form-control" %>
+      </div>
+      
+      <div class="mb-3">
+        <%= f.label :year, class: "form-label" %>
+        <%= f.number_field :year, class: "form-control" %>
+      </div>
+      
+      <div class="mb-3">
+        <%= f.label :user_id, "Owner", class: "form-label" %>
+        <%= f.select :user_id, options_from_collection_for_select(@users, :id, :full_name, @vehicle.user_id), 
+            {}, { class: "form-select", required: true } %>
+      </div>
+      
+      <div class="mb-3">
+        <%= f.submit "Update Vehicle", class: "btn btn-primary" %>
+        <%= link_to "Cancel", admin_vehicles_path, class: "btn btn-secondary" %>
+      </div>
+    <% end %>
+  </div>
+</div>

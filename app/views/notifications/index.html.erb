@@ -1,0 +1,16 @@
+<h1 class="page-title">All Notifications</h1>
+<p class="lead text-muted mb-4">Browse all published notifications. Scroll down to see more.</p>
+
+<% if @notifications.any? %>
+  <div class="list-group list-group-all">
+    <% @notifications.each do |notification| %>
+      <div class="list-group-item">
+        <h5><%= link_to notification.subject, notification_path(notification), class: "list-group-link" %></h5>
+        <p class="mb-1"><%= truncate(notification.body, length: 150) %></p>
+        <small class="text-muted">Posted: <%= notification.created_at.strftime("%B %d, %Y") %></small>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <p class="text-muted">No notifications available.</p>
+<% end %>

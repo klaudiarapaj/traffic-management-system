@@ -1,0 +1,47 @@
+<h1>Edit Profile</h1>
+
+<div class="card mt-4">
+  <div class="card-body">
+    <%= form_with model: @user, url: profile_path, method: :patch, local: true do |f| %>
+      <% if @user.errors.any? %>
+        <div class="alert alert-danger">
+          <ul class="mb-0">
+            <% @user.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+      
+      <div class="mb-3">
+        <%= f.label :name, class: "form-label" %>
+        <%= f.text_field :name, class: "form-control", required: true %>
+      </div>
+      
+      <div class="mb-3">
+        <%= f.label :surname, class: "form-label" %>
+        <%= f.text_field :surname, class: "form-control", required: true %>
+      </div>
+      
+      <div class="mb-3">
+        <%= f.label :national_id, class: "form-label" %>
+        <%= f.text_field :national_id, class: "form-control" %>
+      </div>
+      
+      <div class="mb-3">
+        <%= f.label :date_of_birth, class: "form-label" %>
+        <%= f.date_field :date_of_birth, class: "form-control" %>
+      </div>
+      
+      <div class="mb-3">
+        <%= f.label :phone, class: "form-label" %>
+        <%= f.text_field :phone, class: "form-control" %>
+      </div>
+      
+      <div class="mb-3">
+        <%= f.submit "Update Profile", class: "btn btn-primary" %>
+        <%= link_to "Cancel", profile_path, class: "btn btn-secondary" %>
+      </div>
+    <% end %>
+  </div>
+</div>

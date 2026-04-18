@@ -1,0 +1,23 @@
+<div class="card">
+  <div class="card-header">
+    <h2>Fine Details</h2>
+  </div>
+  <div class="card-body">
+    <p><strong>Vehicle:</strong> <%= @fine.vehicle.plate_number %></p>
+    <p><strong>Reason:</strong> <%= @fine.reason %></p>
+    <p><strong>Place:</strong> <%= @fine.place %></p>
+    <p><strong>Time of Issue:</strong> <%= @fine.time_of_issue.strftime("%B %d, %Y at %I:%M %p") %></p>
+    <p><strong>Amount:</strong> $<%= @fine.amount %></p>
+    <p><strong>Penalty:</strong> $<%= @fine.penalty_amount %></p>
+    <p><strong>Total:</strong> $<%= @fine.total_amount %></p>
+    <p><strong>Status:</strong> 
+      <span class="badge <%= @fine.paid? ? 'bg-success' : 'bg-danger' %>">
+        <%= @fine.payment_status.capitalize %>
+      </span>
+    </p>
+  </div>
+  <div class="card-footer">
+    <%= link_to "Edit", edit_admin_fine_path(@fine), class: "btn btn-warning" %>
+    <%= link_to "Back", admin_fines_path, class: "btn btn-secondary" %>
+  </div>
+</div>

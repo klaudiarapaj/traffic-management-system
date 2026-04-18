@@ -1,0 +1,15 @@
+<div class="card">
+  <div class="card-header">
+    <h2><%= @notification.subject %></h2>
+    <span class="badge <%= @notification.published? ? 'bg-success' : 'bg-warning' %>">
+      <%= @notification.published? ? 'Published' : 'Draft' %>
+    </span>
+  </div>
+  <div class="card-body">
+    <p><%= simple_format(@notification.body) %></p>
+  </div>
+  <div class="card-footer">
+    <%= link_to "Edit", edit_admin_notification_path(@notification), class: "btn btn-warning" %>
+    <%= link_to "Back", admin_notifications_path, class: "btn btn-secondary" %>
+  </div>
+</div>

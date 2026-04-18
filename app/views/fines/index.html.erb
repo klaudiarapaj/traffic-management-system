@@ -1,0 +1,45 @@
+<h1>Fines for <%= @vehicle.plate_number %></h1>
+
+<%= link_to "Back to Vehicle", vehicle_path(@vehicle), class: "btn btn-secondary mb-3" %>
+
+<% if @fines.any? %>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Reason</th>
+        <th>Place</th>
+        <th>Date</th>
+        <th>Amount</th>
+        <th>Penalty</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @fines.each do |fine| %>
+        <tr>
+          <td><%= fine.reason %></td>
+          <td><%= fine.place %></td>
+          <td><%= fine.time_of_issue.strftime("%B %d, %Y") %></td>
+          <td>$<%= fine.amount %></td>
+          <td>$<%= fine.penalty_amount %></td>
+          <td>$<%= fine.total_amount %></td>
+          <td>
+            <span class="badge <%= fine.paid? ? 'bg-success' : 'bg-danger' %>">
+              <%= fine.payment_status.capitalize %>
+            </span>
+          </td>
+          <td>
+            <%= link_to "View", vehicle_fine_path(@vehicle, fine), class: "btn btn-sm btn-info" %>
+            <% unless fine.paid? %>
+              <%= link_to "Pay", pay_vehicle_fine_path(@vehicle, fine), class: "btn btn-sm btn-success" %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p class="text-muted">No fines for this vehicle.</p>
+<% end %>

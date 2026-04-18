@@ -1,0 +1,16 @@
+<div class="card"> 
+  <div class="card-header">
+    <h2>Vehicle Details</h2>
+  </div>
+  <div class="card-body">
+    <p><strong>Plate Number:</strong> <%= @vehicle.plate_number %></p>
+    <p><strong>Type:</strong> <%= @vehicle.vehicle_type %></p>
+    <p><strong>Make:</strong> <%= @vehicle.make %></p>
+    <p><strong>Year:</strong> <%= @vehicle.year %></p>
+    <p><strong>Owner:</strong> <%= @vehicle.user.full_name %></p>
+  </div>
+  <div class="card-footer">
+    <%= link_to "Edit", edit_admin_vehicle_path(@vehicle), class: "btn btn-warning" %>
+    <%= link_to "Back", admin_vehicles_path, class: "btn btn-secondary" %>
+  </div>
+</div>

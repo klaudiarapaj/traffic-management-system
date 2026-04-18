@@ -1,0 +1,58 @@
+<nav class="navbar navbar-expand-lg navbar-dark mb-4">
+  <div class="container-fluid">
+    <span class="navbar-brand navbar-brand-words">
+  <span class="brand-word brand-word-1">Traffic</span>
+  <span class="brand-word brand-word-2">Management</span>
+  <span class="brand-word brand-word-3">System</span>
+</span>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <%= link_to "Dashboard", dashboard_path, class: "nav-link" %>
+        </li>
+        <li class="nav-item">
+          <%= link_to "Notifications", notifications_path, class: "nav-link" %>
+        </li>
+        <% if logged_in? %>
+          <% if current_user.role == 'administrator' %>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                Admin
+              </a>
+              <ul class="dropdown-menu">
+                <li><%= link_to "Notifications", admin_notifications_path, class: "dropdown-item" %></li>
+                <li><%= link_to "Vehicles", admin_vehicles_path, class: "dropdown-item" %></li>
+                <li><%= link_to "Fines", admin_fines_path, class: "dropdown-item" %></li>
+              </ul>
+            </li>
+          <% else %>
+            <li class="nav-item">
+              <%= link_to "My Vehicles", vehicles_path, class: "nav-link" %>
+            </li>
+          <% end %>
+          <li class="nav-item">
+            <%= link_to "Profile", profile_path, class: "nav-link" %>
+          </li>
+        <% end %>
+      </ul>
+      <ul class="navbar-nav">
+        <% if logged_in? %>
+          <li class="nav-item">
+            <span class="navbar-text me-3">
+              Logged as <%= current_user.role == 'administrator' ? "personnel" : "user" %>: <%= current_user.full_name %>, 
+              <%= link_to "click here to logout", logout_path, data: { turbo_method: :delete }, class: "text-white text-decoration-underline" %>
+            </span>
+          </li>
+        <% else %>
+          <li class="nav-item d-flex align-items-center">
+            <span class="navbar-text me-3 mb-0">Not logged in</span>
+            <%= link_to "Login", login_path, class: "nav-link" %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</nav>
